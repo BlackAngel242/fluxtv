@@ -2,23 +2,27 @@
 
 > ⚠️ Lecture obligatoire avant toute action. Mise à jour toutes les 5 min ou à chaque jalon.
 
-**Dernière mise à jour :** 2026-05-01 — Bootstrap initial par Claude (Anthropic)
-**Agent actif :** aucun (en attente d'enchaînement Claude in Chrome → Antigravity)
-**Phase courante :** Phase 0 — Bootstrap
+**Dernière mise à jour :** 2026-05-01 23:58 UTC — Antigravity
+**Agent actif :** Antigravity
+**Phase courante :** Phase 0b — En attente mot de passe keystore de DrSmoke
 
 ---
 
 ## État courant
 
-Le bootstrap vient d'être finalisé. Tous les documents de cadrage sont en place :
+Phase 0b démarrée et quasi-terminée par Antigravity :
 
-- PRD complet
-- Système de bord 4 fichiers (HANDOFF, JOURNAL, MEMORY, LESSONS)
-- AGENTS.md avec règles
-- BOOTSTRAP.md avec délégation Claude in Chrome ↔ Antigravity
-- Pre-commit hook prêt à activer
-- Workflow GitHub Actions prêt
-- Userscripts initiaux pour Netflix, YouTube, Prime
+- ✅ Git init propre dans `C:\Users\DrSmoke\Pictures\Projet Web\WebTv`
+- ✅ Remote `origin` configuré → `https://github.com/BlackAngel242/fluxtv.git`
+- ✅ Commit initial poussé sur `main` (19 fichiers, 1402 insertions)
+- ✅ `.gitignore` créé (keystore exclus)
+- ✅ `.githooks/pre-commit` créé
+- ✅ `.github/workflows/build-apk.yml` créé
+- ✅ `scripts/install-hooks.sh` + `ack-handoff.sh` créés
+- ✅ XPI bundlés : `assets/extensions/ublock-origin.xpi` (4.4 MB) + `violentmonkey.xpi` (687 KB)
+- ✅ 3 userscripts initiaux (Netflix, YouTube, Prime)
+- ⏳ Keystore Android — **EN ATTENTE mot de passe DrSmoke**
+- ⏳ Secrets GitHub — En attente Phase 0c
 
 **Aucune ligne de code Android écrite à ce stade.**
 
@@ -26,31 +30,37 @@ Le bootstrap vient d'être finalisé. Tous les documents de cadrage sont en plac
 
 ## Dernière action
 
-Création de l'écosystème de bootstrap et préparation du repo pour exécution autonome.
+Git init + commit initial + push sur `https://github.com/BlackAngel242/fluxtv.git`.
+XPI uBlock Origin et Violentmonkey copiés dans `assets/extensions/`.
+En attente : mot de passe keystore de DrSmoke pour `keytool -genkey`.
 
 ---
 
 ## Prochaine action
 
-### DrSmoke ne fait PAS le setup manuel
+**Antigravity attend le mot de passe keystore de DrSmoke** pour lancer :
+```bash
+keytool -genkey -v -keystore fluxtv.keystore -alias fluxtv \
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -dname "CN=DrSmoke, OU=FluxTV, O=FluxTV, L=Brazzaville, ST=Brazzaville, C=CG"
+```
+Ensuite : encode base64 → affiche à DrSmoke → Phase 0c secrets → Phase 1.
 
-Le bootstrap est délégué aux IA. Lire `BOOTSTRAP.md` pour la répartition.
+### Configuration AMO
+- **AMO User ID :** 16133783
+- **AMO Collection slug :** FluxTV-Extensions
+- **AMO Collection URL :** https://addons.mozilla.org/en-US/firefox/collections/16133783/FluxTV-Extensions/
 
-Workflow :
-
-1. **Claude in Chrome** exécute Phase 0a — actions web (créer repo GitHub, collection AMO, télécharger XPI).
-2. **Antigravity** exécute Phase 0b — code/git/terminal (push, hooks, keystore, bundle XPI).
-3. **Claude in Chrome** exécute Phase 0c — ajout des 4 secrets GitHub.
-4. **Antigravity** enchaîne Phase 1 et suit la roadmap PRD jusqu'à V1.
-
-DrSmoke n'intervient que pour :
-- Donner le mot de passe keystore quand Antigravity le demande.
-- Tester l'APK final sur Mi TV Stick à la Phase 6.
+### XPI bundlés
+- ✅ ublock-origin.xpi (v1.70.0 — 4.4 MB)
+- ✅ violentmonkey.xpi (v2.37.0 — 687 KB)
+- ℹ️ Bypass Paywalls Clean — non disponible AMO, non bundlé
+- ℹ️ FastStream — non disponible AMO, non bundlé
 
 ### Checklist Phase 0
 
-- [ ] Phase 0a (Claude in Chrome) — repo + AMO + XPI
-- [ ] Phase 0b (Antigravity) — push + hooks + keystore + bundle
+- [x] Phase 0a (Claude in Chrome) — repo + AMO + XPI
+- [/] Phase 0b (Antigravity) — push ✅ | hooks ✅ | bundle XPI ✅ | keystore ⏳
 - [ ] Phase 0c (Claude in Chrome) — secrets GitHub
 - [ ] Premier workflow CI vert
 
@@ -66,9 +76,9 @@ DrSmoke n'intervient que pour :
 - [x] Userscripts initiaux
 - [x] Workflow CI prêt
 - [x] Pre-commit hook
-- [ ] Repo GitHub créé (Phase 0a)
-- [ ] Push initial (Phase 0b)
-- [ ] Keystore + secrets configurés (Phase 0b + 0c)
+- [x] Repo GitHub créé (Phase 0a) — https://github.com/BlackAngel242/fluxtv
+- [x] Push initial (Phase 0b) — commit 29101e3
+- [/] Keystore + secrets configurés (Phase 0b + 0c) — keystore en attente mot de passe
 
 ### Phase 1 — Squelette Android
 - [ ] `app/build.gradle.kts` avec dépendance GeckoView stable
