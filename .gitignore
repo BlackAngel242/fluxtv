@@ -1,0 +1,46 @@
+### Android ###
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.gradle
+/local.properties
+/.idea
+.idea/
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+### Keystore — NEVER commit ###
+*.keystore
+*.jks
+*.keystore.base64
+fluxtv.keystore*
+
+### Agent state ###
+.agent-state
+
+### Gradle ###
+.gradle/
+build/
+**/build/
+
+### IntelliJ / Android Studio ###
+*.iml
+.idea/
+*.ipr
+*.iws
+
+### Node (if any tooling) ###
+node_modules/
+
+### OS ###
+Thumbs.db
+.DS_Store
+desktop.ini
+
+### Zip archives ###
+fluxtv-bootstrap.zip

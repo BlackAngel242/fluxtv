@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# FluxTV — Pre-commit hook
+# Blocks commits if HANDOFF.md has changed since last acknowledgement.
+# Installed via: git config core.hooksPath .githooks
+
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+STATE_FILE="$REPO_ROOT/.agent-state"
+HANDOFF="$REPO_ROOT/HANDOFF.md"
+
+if [ ! -f "$STATE_FILE" ]; then
+    echo "❌ .agent-state not found."
+    echo "   You must read HANDOFF.md then run: ./scripts/ack-handoff.sh"
+    exit 1
+fi
+
+LAST_ACK=$(cat "$STATE_FILE")
+HANDOFF_MTIME=$(stat -c %Y "$HANDOFF" 2>/dev/null || stat -f %m "$HANDOFF")
+
+if [ "$HANDOFF_MTIME" -gt "$LAST_ACK" ]; then
+    echo "❌ HANDOFF.md has changed since last acknowledgement."
+    echo "   Read it, then run: ./scripts/ack-handoff.sh"
+    exit 1
+fi
+
+echo "✅ HANDOFF.md acknowledged. Proceeding with commit."
+exit 0
